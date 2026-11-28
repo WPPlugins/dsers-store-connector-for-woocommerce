@@ -5,7 +5,7 @@ Tags: dropshipping, store connector, fulfillment, shipping notifications, order 
 Requires at least: 4.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.6.7
+Stable tag: 1.6.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,18 +13,7 @@ Connect WooCommerce to DSers, check the store connection, and send shipping noti
 
 == Development ==
 
-The Vue source is included in `src/`, along with the Webpack configuration in
-`build/` and `config/`. From a local copy of the extracted package, use Node.js 22
-and run the following commands to rebuild the JavaScript and CSS. The two images
-are stored once in the ZIP so the package stays below 2 MB.
-
-`cp static/img/permalinks.png src/assets/permalinks.png`
-`cp static/img/wp-logo.png src/assets/wp-logo.png`
-`cp build/babelrc.json .babelrc`
-`cp build/postcssrc.js .postcssrc.js`
-`cp build/eslintrc.js .eslintrc.js`
-`npm ci --ignore-scripts`
-`NODE_OPTIONS=--openssl-legacy-provider npm run build`
+The plugin package includes the front-end source code and rebuild instructions in docs/BUILD.md.
 
 == Description ==
 
@@ -85,6 +74,10 @@ account and an authorized WooCommerce store are required to use the integration.
 6. DSers Linkup 2026 event cover.
 
 == Changelog ==
+
+= 1.6.8 =
+
+* Simplify the WordPress.org development section and move the full build instructions to docs/BUILD.md in the plugin package.
 
 = 1.6.7 =
 

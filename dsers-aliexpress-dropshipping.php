@@ -3,7 +3,7 @@
 /**
  * Plugin Name: DSers Store Connector for WooCommerce
  * Description: Connect your WooCommerce store to DSers, check its connection status, and send customer shipping notifications with tracking details.
- * Version: 1.6.7
+ * Version: 1.6.8
  * Requires at least: 4.7
  * Requires PHP: 8.2
  * License: GPLv2 or later

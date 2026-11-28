@@ -130,7 +130,7 @@ const webpackConfig = merge(baseWebpackConfig, {
         from: path.resolve(__dirname, '../vendor'),
         to: path.resolve(__dirname, '../dist/vendor'),
       },
-      ...['composer.json', 'composer.lock', 'package.json', 'package-lock.json', 'index.html', 'config'].map(file => ({
+      ...['docs/BUILD.md', 'composer.json', 'composer.lock', 'package.json', 'package-lock.json', 'index.html', 'config'].map(file => ({
         from: path.resolve(__dirname, '..', file),
         to: path.resolve(__dirname, '../dist', file)
       })),
