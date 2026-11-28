@@ -47,6 +47,7 @@ class DSERS_WOO_ALI_ADMIN_Resource
 			true
 		);
 
+		$dsers_site = DSERS_WOO_PLUGIN_TEST_BUILD ? 'https://dev.dsers.com' : 'https://www.dsers.com';
 		$scriptData = array(
 			'ajaxUrl' => admin_url('admin-ajax.php'),
 			'nonces' => array(
@@ -62,9 +63,8 @@ class DSERS_WOO_ALI_ADMIN_Resource
 			'assetsUrl' => $this->plugin->ds_woo_getResourcesURL(),
 			'testBuild' => DSERS_WOO_PLUGIN_TEST_BUILD,
 			'dsersUrl' => DSERS_WOO_PLUGIN_TEST_BUILD ? 'https://dev.dsers.com/application/' : 'https://www.dsers.com/app/login',
-			'connectUrl' => DSERS_WOO_PLUGIN_TEST_BUILD
-				? add_query_arg('domain', rawurlencode($this->plugin->ds_woo_getHomeDomain()), 'https://dev.dsers.com/application/woo_authentication')
-				: 'https://www.dsers.com/app/login',
+			'connectUrl' => add_query_arg('domain', rawurlencode($this->plugin->ds_woo_getHomeDomain()), $dsers_site . '/application/woo_authentication'),
+			'manageUrl' => $dsers_site . '/application/settings?type=Application_Management',
 			'storeUrl' => get_site_url(),
 			'shopUrl' => get_option('dsers_shop_url', ''),
 			'adminUrl' => get_admin_url(null, 'admin.php?page=dsers'),

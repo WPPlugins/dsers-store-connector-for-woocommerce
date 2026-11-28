@@ -67,11 +67,15 @@ class DSERS_WOO_ALI_COMMON_Plugin
 			}
 			$response = self::ds_woo_requestConnectionStatus( $url, array( 'domain' => $domain ), $grant );
 			$code = (int) wp_remote_retrieve_response_code( $response );
-			if ( 401 !== $code ) {
-				return self::ds_woo_parseConnectionStatus( $response );
+			if ( 401 === $code ) {
+				delete_option( $option );
+				$missing_key = $unknown;
+			} else {
+				$status = self::ds_woo_parseConnectionStatus( $response );
+				if ( 'not_connected' !== $status['state'] ) {
+					return $status;
+				}
 			}
-			delete_option( $option );
-			$missing_key = $unknown;
 		}
 
 		$labels = DSERS_WOO_PLUGIN_TEST_BUILD ? array( 'DSers Test', 'DSers' ) : array( 'DSers' );

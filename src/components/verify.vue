@@ -44,11 +44,10 @@
       </div>
       <div class="status-actions">
         <button v-if="status === 'check_required'" type="button" class="status-link" @click="getRequirementStatus(true)">Check connection</button>
-        <a v-else-if="status === 'connect' || status === 'unknown'" class="status-link" :href="partner" target="_blank" rel="noopener noreferrer">
-          {{ status === 'connect' ? 'Connect' : 'Open DSers' }}
-        </a>
+        <a v-else-if="status === 'connect'" class="status-link" :href="partner" target="_blank" rel="noopener noreferrer">Connect</a>
+        <a v-else-if="status === 'unknown'" class="status-link" :href="manageUrl" target="_blank" rel="noopener noreferrer">Open DSers</a>
         <a v-else-if="status === 'succ'" class="status-link" :href="dsersUrl" target="_blank" rel="noopener noreferrer">Open DSers</a>
-        <a v-else-if="status === 'error' && typeOferror === 'restapi'" class="status-link" :href="dsersUrl" target="_blank" rel="noopener noreferrer">Reconnect</a>
+        <a v-else-if="status === 'error' && typeOferror === 'restapi'" class="status-link" :href="manageUrl" target="_blank" rel="noopener noreferrer">Reconnect</a>
         <button v-if="status !== 'check_required'" type="button" class="refresh-status" title="Refresh status" aria-label="Refresh status" :disabled="getRequirementsStatusInProgress" @click="getRequirementStatus()">
           <span class="dashicons dashicons-update" aria-hidden="true"></span>
         </button>
@@ -102,6 +101,7 @@ export default {
       typeOferror: '', // permalinks restapi
       userEmail: '', // 已绑定用户Email
       dsersUrl: DsersConfig.dsersUrl,
+      manageUrl: DsersConfig.manageUrl,
       partner: DsersConfig.connectUrl
     }
   },

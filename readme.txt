@@ -5,7 +5,7 @@ Tags: dropshipping, store connector, fulfillment, shipping notifications, order 
 Requires at least: 4.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.6.6
+Stable tag: 1.6.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,12 +77,21 @@ account and an authorized WooCommerce store are required to use the integration.
 
 == Screenshots ==
 
-1. Product sourcing and import from AliExpress in the DSers dashboard.
-2. Product bundles and offers in the DSers dashboard.
-3. Product editing before listing in the DSers dashboard.
-4. Bulk order placement in the DSers dashboard.
+1. DSers Import List with a WooCommerce publishing example.
+2. Product sourcing across AliExpress, Alibaba, and 1688 in the DSers dashboard.
+3. Supplier recommendations and product mapping in the DSers dashboard.
+4. Inventory and price update settings in DSers.
+5. Bulk product publishing and order placement in DSers.
+6. DSers Linkup 2026 event cover.
 
 == Changelog ==
+
+= 1.6.7 =
+
+* Open the WooCommerce installation page when connecting a store for the first time.
+* Open DSers Application Management to renew an existing connection.
+* Detect a new connection after a previous binding for the same store was disconnected.
+* Refresh the WordPress.org plugin banner and gallery.
 
 = 1.6.6 =
 
