@@ -1,0 +1,14 @@
+{
+    "repositories": [
+        {
+            "type": "path",
+            "url": "includes/"
+        }
+    ],
+    "require": {},
+    "autoload": {
+        "psr-4": {
+            "DSERS_WOO_ALI\\": "includes"
+        }
+    }
+}
